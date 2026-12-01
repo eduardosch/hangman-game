@@ -83,6 +83,8 @@ hangman-game/
 ├── build.ps1           # Builds the Windows installer
 ├── build.sh            # Builds the macOS .dmg / Linux .deb
 ├── packaging/          # Installer configuration per system
+│   └── icon/make_icons.py  # Draws the app icon
+├── assets/             # App icon (.ico Windows, .icns macOS, .png Linux)
 ├── .github/workflows/  # Builds all installers on GitHub
 ├── words/              # Word lists by difficulty
 │   ├── easy.json
@@ -165,6 +167,16 @@ pip install -r requirements.txt pyinstaller
 ```
 
 The installers are written to `dist/`.
+
+### Changing the App Icon
+
+The icon is drawn by `packaging/icon/make_icons.py`. After editing its colors or shapes, regenerate
+the files in `assets/` and commit them:
+
+```bash
+pip install pillow
+python packaging/icon/make_icons.py
+```
 
 ## 🤝 Contributing
 

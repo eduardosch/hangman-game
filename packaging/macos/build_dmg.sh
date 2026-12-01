@@ -10,6 +10,7 @@ APP="$STAGE/Hangman.app"
 rm -rf "$STAGE"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp -R dist/hangman "$APP/Contents/Resources/hangman"
+cp assets/icon.icns "$APP/Contents/Resources/Hangman.icns"
 
 cat > "$APP/Contents/MacOS/Hangman" <<'LAUNCHER'
 #!/bin/sh
@@ -27,6 +28,7 @@ cat > "$APP/Contents/Info.plist" <<PLIST
     <key>CFBundleDisplayName</key><string>Hangman</string>
     <key>CFBundleIdentifier</key><string>io.github.eduardosch.hangman</string>
     <key>CFBundleExecutable</key><string>Hangman</string>
+    <key>CFBundleIconFile</key><string>Hangman</string>
     <key>CFBundlePackageType</key><string>APPL</string>
     <key>CFBundleVersion</key><string>$VERSION</string>
     <key>CFBundleShortVersionString</key><string>$VERSION</string>

@@ -8,7 +8,7 @@ param([string]$Version = "0.0.0")
 Set-Location $PSScriptRoot
 
 Write-Host "==> Building app with PyInstaller"
-python -m PyInstaller --noconfirm --clean --onedir --console --name hangman `
+python -m PyInstaller --noconfirm --clean --onedir --console --name hangman --icon assets\icon.ico `
     --add-data "words:words" --add-data "sounds:sounds" hangman.py
 if ($LASTEXITCODE -ne 0) { throw "PyInstaller failed" }
 

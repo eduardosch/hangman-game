@@ -22,6 +22,7 @@ PrivilegesRequiredOverridesAllowed=dialog
 LicenseFile=..\..\LICENSE.md
 OutputDir=..\..\dist
 OutputBaseFilename=Hangman-{#AppVersion}-Windows-Setup
+SetupIconFile=..\..\assets\icon.ico
 UninstallDisplayIcon={app}\{#AppExe}
 Compression=lzma2
 SolidCompression=yes
