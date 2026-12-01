@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Hangman
+Comment=Guess the word before the hangman is complete
+Exec=hangman
+Terminal=true
+Categories=Game;LogicGame;
+Keywords=hangman;word;guess;

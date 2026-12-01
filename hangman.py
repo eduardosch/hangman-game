@@ -1,7 +1,17 @@
 import random
 import os
+import sys
 import json
+import shutil
+import subprocess
 from datetime import datetime
+
+# Emojis need UTF-8; some terminals and redirected output default to a narrower encoding
+for _stream in (sys.stdout, sys.stderr):
+    try:
+        _stream.reconfigure(encoding="utf-8", errors="replace")
+    except (AttributeError, ValueError):
+        pass
 
 # Try to import colorama for colors
 try:
@@ -12,13 +22,27 @@ except ImportError:
     COLORS_AVAILABLE = False
     print("Colorama not installed. Run: pip install colorama")
 
-# Try to import playsound for sound effects
-try:
-    from playsound import playsound
-    SOUND_AVAILABLE = True
-except ImportError:
-    SOUND_AVAILABLE = False
-    print("Playsound not installed. Run: pip install playsound")
+APP_NAME = "Hangman"
+IS_FROZEN = getattr(sys, "frozen", False)  # True when running from the packaged app
+
+# Folder holding the bundled words/ and sounds/ (PyInstaller unpacks them to sys._MEIPASS)
+BASE_DIR = getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__)))
+
+
+def resource_path(relative_path):
+    """Returns the absolute path of a file shipped with the game"""
+    return os.path.join(BASE_DIR, relative_path)
+
+
+def user_data_dir():
+    """Returns the per-user folder where the game keeps its data (high scores)"""
+    if sys.platform == "win32":
+        base = os.environ.get("APPDATA") or os.path.expanduser("~")
+        return os.path.join(base, APP_NAME)
+    if sys.platform == "darwin":
+        return os.path.expanduser(f"~/Library/Application Support/{APP_NAME}")
+    base = os.environ.get("XDG_DATA_HOME") or os.path.expanduser("~/.local/share")
+    return os.path.join(base, APP_NAME.lower())
 
 # ASCII hangman drawings
 HANGMAN_PICS = [
@@ -87,7 +111,19 @@ HANGMAN_PICS = [
     """
 ]
 
-SCORES_FILE = "highscores.json"
+SCORES_FILE = os.path.join(user_data_dir(), "highscores.json")
+
+
+def migrate_legacy_highscores():
+    """Moves high scores saved by older versions (next to hangman.py) to the user data folder"""
+    legacy_file = os.path.join(os.path.dirname(os.path.abspath(__file__)), "highscores.json")
+    if IS_FROZEN or os.path.exists(SCORES_FILE) or not os.path.exists(legacy_file):
+        return
+    try:
+        os.makedirs(os.path.dirname(SCORES_FILE), exist_ok=True)
+        shutil.copy2(legacy_file, SCORES_FILE)
+    except OSError:
+        pass
 
 def color_text(text, color="white"):
     """Returns colored text if colorama is available"""
@@ -108,26 +144,56 @@ def color_text(text, color="white"):
     }
     return colors.get(color, "") + text + Style.RESET_ALL
 
+SOUND_FILES = {
+    "correct": "sounds/correct.wav",
+    "wrong": "sounds/wrong.wav",
+    "win": "sounds/win.wav",
+    "lose": "sounds/lose.wav"
+}
+
+
+def _subprocess_env():
+    """Environment for external players, without the libraries PyInstaller injects on Linux"""
+    env = os.environ.copy()
+    if IS_FROZEN and sys.platform.startswith("linux"):
+        original = env.get("LD_LIBRARY_PATH_ORIG")
+        if original is not None:
+            env["LD_LIBRARY_PATH"] = original
+        else:
+            env.pop("LD_LIBRARY_PATH", None)
+    return env
+
+
 def play_sound(sound_type):
-    """Plays sound effects (placeholder for now)"""
-    if not SOUND_AVAILABLE:
+    """Plays a sound effect in the background using the operating system's own player"""
+    if sound_type not in SOUND_FILES:
         return
-    
-    # You can add sound files later
-    sounds = {
-        "correct": "sounds/correct.wav",
-        "wrong": "sounds/wrong.wav",
-        "win": "sounds/win.wav",
-        "lose": "sounds/lose.wav"
-    }
-    
-    if sound_type in sounds and os.path.exists(sounds[sound_type]):
-        playsound(sounds[sound_type], block=False)
-    pass
+    path = resource_path(SOUND_FILES[sound_type])
+    if not os.path.exists(path):
+        return
+
+    try:
+        if sys.platform == "win32":
+            import winsound
+            winsound.PlaySound(path, winsound.SND_FILENAME | winsound.SND_ASYNC | winsound.SND_NODEFAULT)
+            return
+
+        if sys.platform == "darwin":
+            command = ["afplay", path]
+        else:
+            player = next((p for p in ("paplay", "pw-play", "aplay") if shutil.which(p)), None)
+            if player is None:
+                return  # No audio player available: play silently
+            command = [player, "-q", path] if player == "aplay" else [player, path]
+
+        subprocess.Popen(command, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                         stderr=subprocess.DEVNULL, env=_subprocess_env())
+    except Exception:
+        pass  # Sound is optional; never let it break the game
 
 def load_words(difficulty):
     """Loads words from JSON file based on difficulty"""
-    filename = f"words/{difficulty}.json"
+    filename = resource_path(os.path.join("words", f"{difficulty}.json"))
     
     try:
         with open(filename, 'r', encoding='utf-8') as file:
@@ -137,11 +203,11 @@ def load_words(difficulty):
         print(color_text(f"\n❌ Error: '{filename}' not found!", "red"))
         print(f"Make sure you have {filename} in the correct folder.")
         input("\nPress Enter to exit...")
-        exit()
+        sys.exit(1)
     except json.JSONDecodeError:
         print(color_text(f"\n❌ Error: '{filename}' is not a valid JSON file!", "red"))
         input("\nPress Enter to exit...")
-        exit()
+        sys.exit(1)
 
 def load_highscores():
     """Loads high scores from file"""
@@ -169,6 +235,7 @@ def save_highscore(player_name, score, difficulty):
     scores.sort(key=lambda x: x["score"], reverse=True)
     scores = scores[:10]
     
+    os.makedirs(os.path.dirname(SCORES_FILE), exist_ok=True)
     with open(SCORES_FILE, 'w', encoding='utf-8') as file:
         json.dump(scores, file, indent=4)
 
@@ -336,6 +403,7 @@ def play():
 
 def main():
     """Main function with restart loop"""
+    migrate_legacy_highscores()
     while True:
         play()
         
@@ -349,4 +417,12 @@ def main():
             break
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except (KeyboardInterrupt, EOFError):
+        print()
+        sys.exit(0)
+
+    # When launched from a shortcut, keep the window open so the final screen can be read
+    if IS_FROZEN:
+        input("Press Enter to exit...")

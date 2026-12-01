@@ -2,7 +2,32 @@
 
 A colorful terminal-based Hangman game with scoring system, high score leaderboard, and sound effects!
 
-## 🚀 Quick Start
+## 📥 Download & Install (no Python needed)
+
+Get the installer for your system from the [latest release](https://github.com/eduardosch/hangman-game/releases/latest):
+
+| System | File | Install | Uninstall |
+|---|---|---|---|
+| **Windows** | `Hangman-x.y.z-Windows-Setup.exe` | Run it and follow the wizard | Settings → Apps → Hangman |
+| **macOS** (Apple Silicon) | `Hangman-x.y.z-macOS-arm64.dmg` | Open it and drag **Hangman** to **Applications** | Drag Hangman from Applications to the Trash |
+| **Linux** (Debian/Ubuntu/Mint) | `hangman-game_x.y.z_amd64.deb` | `sudo apt install ./hangman-game_x.y.z_amd64.deb` | `sudo apt remove hangman-game` |
+
+After installing, launch **Hangman** from the Start Menu, Launchpad or app menu, or type `hangman` in a Linux terminal.
+
+> **Security warnings:** the installers aren't code-signed, so your system may warn you the first time.
+> - **Windows:** "Windows protected your PC" → **More info** → **Run anyway**
+> - **macOS:** right-click Hangman.app → **Open** → **Open**. If macOS still blocks it, run
+>   `xattr -dr com.apple.quarantine /Applications/Hangman.app` in Terminal.
+
+### Where are my high scores?
+
+High scores are kept in your user folder, so they survive updates and reinstalls:
+
+- **Windows:** `%APPDATA%\Hangman\highscores.json` (the uninstaller asks whether to delete them)
+- **macOS:** `~/Library/Application Support/Hangman/highscores.json`
+- **Linux:** `~/.local/share/hangman/highscores.json`
+
+## 🚀 Run from Source
 
 ### 1. Clone or Download
 
@@ -55,12 +80,15 @@ python hangman.py
 hangman-game/
 ├── hangman.py          # Main game file
 ├── requirements.txt    # Python dependencies
-├── highscores.json     # High scores (auto-generated)
+├── build.ps1           # Builds the Windows installer
+├── build.sh            # Builds the macOS .dmg / Linux .deb
+├── packaging/          # Installer configuration per system
+├── .github/workflows/  # Builds all installers on GitHub
 ├── words/              # Word lists by difficulty
 │   ├── easy.json
 │   ├── medium.json
 │   └── hard.json
-└── sounds/             # Optional sound effects
+└── sounds/             # Sound effects
     ├── correct.wav
     ├── wrong.wav
     ├── win.wav
@@ -80,7 +108,9 @@ hangman-game/
 ## 🎨 Dependencies
 
 - **colorama** (0.4.6): Terminal colors
-- **playsound** (1.2.2): Sound effects
+
+Sound effects use each system's built-in player (`winsound` on Windows, `afplay` on macOS,
+`paplay`/`pw-play`/`aplay` on Linux), so no extra package is needed.
 
 ## 📝 Requirements
 
@@ -100,6 +130,41 @@ hangman-game/
 - **Base Score**: Word length × 10
 - **Difficulty Multiplier**: Easy (×1), Medium (×1.5), Hard (×2)
 - **Penalty**: -5 points per wrong guess
+
+## 📦 Building the Installers
+
+### Automatically on GitHub (all 3 systems)
+
+Push a version tag and GitHub Actions builds the Windows, macOS and Linux installers and
+publishes them in a GitHub Release:
+
+```bash
+git tag v1.0.0
+git push origin v1.0.0
+```
+
+You can also run the **Release** workflow by hand from the Actions tab. It builds the
+installers as downloadable artifacts without publishing a release.
+
+### Locally
+
+Each system can only build its own installer.
+
+**Windows** (requires [Inno Setup](https://jrsoftware.org/isinfo.php): `winget install JRSoftware.InnoSetup`):
+
+```powershell
+pip install -r requirements.txt pyinstaller
+.\build.ps1 -Version 1.0.0
+```
+
+**macOS / Linux:**
+
+```bash
+pip install -r requirements.txt pyinstaller
+./build.sh 1.0.0
+```
+
+The installers are written to `dist/`.
 
 ## 🤝 Contributing
 
