@@ -9,7 +9,7 @@ Set-Location $PSScriptRoot
 
 Write-Host "==> Building app with PyInstaller"
 python -m PyInstaller --noconfirm --clean --onedir --console --name hangman --icon assets\icon.ico `
-    --add-data "words:words" --add-data "sounds:sounds" hangman.py
+    --add-data "words:words" --add-data "sounds:sounds" --add-data "assets/icon.png:assets" --add-data "assets/character:assets/character" hangman.py
 if ($LASTEXITCODE -ne 0) { throw "PyInstaller failed" }
 
 Write-Host "==> Locating Inno Setup compiler"

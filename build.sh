@@ -9,7 +9,7 @@ VERSION="${VERSION#v}"  # accept tags like v1.2.3
 
 echo "==> Building app with PyInstaller"
 python3 -m PyInstaller --noconfirm --clean --onedir --console --name hangman \
-    --add-data "words:words" --add-data "sounds:sounds" hangman.py
+    --add-data "words:words" --add-data "sounds:sounds" --add-data "assets/icon.png:assets" --add-data "assets/character:assets/character" hangman.py
 
 case "$(uname -s)" in
     Darwin) sh packaging/macos/build_dmg.sh "$VERSION" ;;

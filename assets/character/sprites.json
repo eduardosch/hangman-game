@@ -1,0 +1,269 @@
+{
+  "res": 2,
+  "anchors": {
+    "cap": [
+      0,
+      34
+    ],
+    "head": [
+      0,
+      76
+    ],
+    "torso": [
+      0,
+      150
+    ],
+    "arm_r": [
+      -43,
+      124
+    ],
+    "arm_l": [
+      43,
+      124
+    ],
+    "leg_r": [
+      -17,
+      182
+    ],
+    "leg_l": [
+      17,
+      182
+    ]
+  },
+  "draw_order": [
+    "leg_r",
+    "leg_l",
+    "torso",
+    "arm_r",
+    "arm_l",
+    "head",
+    "cap"
+  ],
+  "build_order": [
+    "head",
+    "torso",
+    "arm_r",
+    "arm_l",
+    "leg_r",
+    "leg_l"
+  ],
+  "stage_faces": [
+    "happy",
+    "uneasy",
+    "surprised",
+    "worried",
+    "sad",
+    "scared",
+    "scared"
+  ],
+  "feet": 264,
+  "figure_scale": 1.2,
+  "hook": [
+    318,
+    168
+  ],
+  "gallows_box": [
+    40,
+    90,
+    480,
+    610
+  ],
+  "sprites": {
+    "cap": {
+      "file": "cap.png",
+      "pivot": [
+        112,
+        80
+      ]
+    },
+    "head_happy": {
+      "file": "head_happy.png",
+      "pivot": [
+        120,
+        112
+      ]
+    },
+    "head_uneasy": {
+      "file": "head_uneasy.png",
+      "pivot": [
+        120,
+        112
+      ]
+    },
+    "head_surprised": {
+      "file": "head_surprised.png",
+      "pivot": [
+        120,
+        112
+      ]
+    },
+    "head_worried": {
+      "file": "head_worried.png",
+      "pivot": [
+        120,
+        112
+      ]
+    },
+    "head_sad": {
+      "file": "head_sad.png",
+      "pivot": [
+        120,
+        112
+      ]
+    },
+    "head_scared": {
+      "file": "head_scared.png",
+      "pivot": [
+        120,
+        112
+      ]
+    },
+    "head_cheerful": {
+      "file": "head_cheerful.png",
+      "pivot": [
+        120,
+        112
+      ]
+    },
+    "head_excited": {
+      "file": "head_excited.png",
+      "pivot": [
+        120,
+        112
+      ]
+    },
+    "head_wince": {
+      "file": "head_wince.png",
+      "pivot": [
+        120,
+        112
+      ]
+    },
+    "head_dizzy": {
+      "file": "head_dizzy.png",
+      "pivot": [
+        120,
+        112
+      ]
+    },
+    "torso": {
+      "file": "torso.png",
+      "pivot": [
+        116,
+        100
+      ]
+    },
+    "arm_r_relaxed": {
+      "file": "arm_r_relaxed.png",
+      "pivot": [
+        68,
+        44
+      ]
+    },
+    "arm_l_relaxed": {
+      "file": "arm_l_relaxed.png",
+      "pivot": [
+        68,
+        44
+      ]
+    },
+    "arm_r_fist": {
+      "file": "arm_r_fist.png",
+      "pivot": [
+        68,
+        44
+      ]
+    },
+    "arm_l_fist": {
+      "file": "arm_l_fist.png",
+      "pivot": [
+        68,
+        44
+      ]
+    },
+    "arm_r_open": {
+      "file": "arm_r_open.png",
+      "pivot": [
+        68,
+        44
+      ]
+    },
+    "arm_l_open": {
+      "file": "arm_l_open.png",
+      "pivot": [
+        68,
+        44
+      ]
+    },
+    "leg_r": {
+      "file": "leg_r.png",
+      "pivot": [
+        76,
+        24
+      ]
+    },
+    "leg_l": {
+      "file": "leg_l.png",
+      "pivot": [
+        76,
+        24
+      ]
+    },
+    "gallows": {
+      "file": "gallows.png",
+      "pivot": [
+        -80,
+        -180
+      ]
+    },
+    "platform": {
+      "file": "platform.png",
+      "pivot": [
+        260,
+        40
+      ]
+    },
+    "icon_check": {
+      "file": "icon_check.png",
+      "pivot": [
+        60,
+        60
+      ]
+    },
+    "icon_cross": {
+      "file": "icon_cross.png",
+      "pivot": [
+        60,
+        60
+      ]
+    },
+    "icon_star": {
+      "file": "icon_star.png",
+      "pivot": [
+        60,
+        60
+      ]
+    },
+    "icon_sound_on": {
+      "file": "icon_sound_on.png",
+      "pivot": [
+        60,
+        60
+      ]
+    },
+    "icon_sound_off": {
+      "file": "icon_sound_off.png",
+      "pivot": [
+        60,
+        60
+      ]
+    },
+    "puff": {
+      "file": "puff.png",
+      "pivot": [
+        80,
+        60
+      ]
+    }
+  }
+}
