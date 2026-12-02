@@ -26,8 +26,13 @@ Get the installer for your system from the [latest release](https://github.com/e
 | System | File | Install | Uninstall |
 |---|---|---|---|
 | **Windows** | `Hangman-x.y.z-Windows-Setup.exe` | Run it and follow the wizard | Settings → Apps → Hangman |
-| **macOS** (Apple Silicon) | `Hangman-x.y.z-macOS-arm64.dmg` | Open it and drag **Hangman** to **Applications** | Drag Hangman from Applications to the Trash |
+| **macOS** (Apple Silicon) | `Hangman-x.y.z-macOS-arm64.dmg` (not in releases for now, see below) | Open it and drag **Hangman** to **Applications** | Drag Hangman from Applications to the Trash |
 | **Linux** (Debian/Ubuntu/Mint) | `hangman-game_x.y.z_amd64.deb` | `sudo apt install ./hangman-game_x.y.z_amd64.deb` | `sudo apt remove hangman-game` |
+
+> 🍎 **macOS needs a contributor:** the automatic macOS build isn't working on GitHub Actions yet, so
+> releases only include Windows and Linux installers. The macOS build code is still in the project
+> (`build.sh`), and you can build the `.dmg` yourself (see [Building the Installers](#-building-the-installers))
+> or run from source. If you're a macOS user, contributions to fix the macOS build are very welcome!
 
 After installing, launch **Hangman** from the Start Menu, Launchpad or app menu, or type `hangman` in a Linux terminal.
 
@@ -202,9 +207,9 @@ and run it again.
 
 ## 📦 Building the Installers
 
-### Automatically on GitHub (all 3 systems)
+### Automatically on GitHub (Windows and Linux)
 
-Push a version tag and GitHub Actions builds the Windows, macOS and Linux installers and
+Push a version tag and GitHub Actions builds the Windows and Linux installers and
 publishes them in a GitHub Release:
 
 ```bash
@@ -214,6 +219,9 @@ git push origin v1.0.0
 
 You can also run the **Release** workflow by hand from the Actions tab. It builds the
 installers as downloadable artifacts without publishing a release.
+
+> The macOS job is commented out in `.github/workflows/release.yml` because it isn't working on
+> GitHub Actions. It needs the contribution of a macOS user to fix it and turn it back on.
 
 ### Locally
 

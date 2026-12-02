@@ -1,5 +1,5 @@
-# Builds the installers for Windows, macOS and Linux.
-# - Push a tag like v1.0.0 -> builds all three and publishes them in a GitHub Release.
+# Builds the installers for Windows and Linux (macOS is disabled, see the macos job below).
+# - Push a tag like v1.0.0 -> builds them and publishes them in a GitHub Release.
 # - Run manually (Actions tab -> Release -> Run workflow) -> builds them as downloadable artifacts only.
 name: Release
 
@@ -36,21 +36,23 @@ jobs:
           name: windows
           path: dist/*.exe
 
-  macos:
-    runs-on: macos-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
-        with:
-          python-version: ${{ env.PYTHON_VERSION }}
-      - name: Install dependencies
-        run: python3 -m pip install -r requirements.txt pyinstaller
-      - name: Build .dmg
-        run: sh build.sh "${{ github.ref_type == 'tag' && github.ref_name || 'v0.0.0' }}"
-      - uses: actions/upload-artifact@v7
-        with:
-          name: macos
-          path: dist/*.dmg
+  # macOS build is disabled for now: it isn't working on GitHub Actions and needs
+  # a macOS user to help fix it. The build code (build.sh) is kept as is.
+  # macos:
+  #   runs-on: macos-latest
+  #   steps:
+  #     - uses: actions/checkout@v7
+  #     - uses: actions/setup-python@v7
+  #       with:
+  #         python-version: ${{ env.PYTHON_VERSION }}
+  #     - name: Install dependencies
+  #       run: python3 -m pip install -r requirements.txt pyinstaller
+  #     - name: Build .dmg
+  #       run: sh build.sh "${{ github.ref_type == 'tag' && github.ref_name || 'v0.0.0' }}"
+  #     - uses: actions/upload-artifact@v7
+  #       with:
+  #         name: macos
+  #         path: dist/*.dmg
 
   linux:
     # Older Ubuntu = older glibc = the .deb runs on more distributions
@@ -71,7 +73,7 @@ jobs:
 
   release:
     if: github.ref_type == 'tag'
-    needs: [windows, macos, linux]
+    needs: [windows, linux]  # add macos back when its job is re-enabled
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v8
