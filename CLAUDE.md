@@ -1,7 +1,6 @@
 # Hangman - Game
 
-Hangman game with highscore tracking made with python and compiles to windows, linux, macOS
+All project rules for agents live in [AGENTS.md](AGENTS.md). Read and follow it.
+New rules must be added to AGENTS.md, not to this file.
 
-## README.md
-
-- Always update README.md when necessary
+@AGENTS.md
